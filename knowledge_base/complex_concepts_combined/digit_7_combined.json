@@ -1,0 +1,119 @@
+{
+  "multi-rule": [
+    {
+      "single-rule": "top horizontal Line_1 AND right_side vertical Line_2 AND above(Line_1, Line_2)",
+      "objects": [
+        {
+          "object description": "top horizontal Line_1",
+          "Line": {
+            "position": { "x": [0.0, 1.0], "y": [0.4, 1.0] },
+            "length": [0.1, 1.0],
+            "angle": [-45, 45]
+          }
+        },
+        {
+          "object description": "right_side vertical Line_2",
+          "Line": {
+            "position": { "x": [0.4, 1.0], "y": [0.0, 1.0] },
+            "length": [0.1, 1.0],
+            "angle": [45, 135]
+          }
+        }
+      ],
+      "relations": [
+        { "predicate": "above", "obj_1": "Line_1", "obj_2": "Line_2", "eps": 0.12 }
+      ]
+    },
+    {
+      "single-rule": "top horizontal Line_1 AND vertical_mid horizontal Line_2 AND right_side vertical Line_3 AND above(Line_1, Line_3) AND inMiddle(Line_2, Line_3)",
+      "objects": [
+        {
+          "object description": "top horizontal Line_1",
+          "Line": {
+            "position": { "x": [0.0, 1.0], "y": [0.4, 1.0] },
+            "length": [0.1, 1.0],
+            "angle": [-45, 45]
+          }
+        },
+        {
+          "object description": "vertical_mid horizontal Line_2",
+          "Line": {
+            "position": { "x": [0.0, 1.0], "y": [0.25, 0.75] },
+            "length": [0.1, 1.0],
+            "angle": [-45, 45]
+          }
+        },
+        {
+          "object description": "right_side vertical Line_3",
+          "Line": {
+            "position": { "x": [0.4, 1.0], "y": [0.0, 1.0] },
+            "length": [0.1, 1.0],
+            "angle": [45, 135]
+          }
+        }
+      ],
+      "relations": [
+        { "predicate": "above", "obj_1": "Line_1", "obj_2": "Line_3", "eps": 0.12 },
+        { "predicate": "inMiddle", "obj_1": "Line_2", "obj_2": "Line_3", "axis": "y", "middle": 0.7 }
+      ]
+    },
+    {
+      "single-rule": "top horizontal Line_1 AND vertical_mid horizontal Line_2 AND right_side forward_slash Line_3 AND above(Line_1, Line_3) AND inMiddle(Line_2, Line_3)",
+      "objects": [
+        {
+          "object description": "top horizontal Line_1",
+          "Line": {
+            "position": { "x": [0.0, 1.0], "y": [0.4, 1.0] },
+            "length": [0.1, 1.0],
+            "angle": [-45, 45]
+          }
+        },
+        {
+          "object description": "vertical_mid horizontal Line_2",
+          "Line": {
+            "position": { "x": [0.0, 1.0], "y": [0.25, 0.75] },
+            "length": [0.1, 1.0],
+            "angle": [-45, 45]
+          }
+        },
+        {
+          "object description": "right_side forward_slash Line_3",
+          "Line": {
+            "position": { "x": [0.4, 1.0], "y": [0.0, 1.0] },
+            "length": [0.1, 1.0],
+            "angle": [0, 90]
+          }
+        }
+      ],
+      "relations": [
+        { "predicate": "above", "obj_1": "Line_1", "obj_2": "Line_3", "eps": 0.12 },
+        { "predicate": "inMiddle", "obj_1": "Line_2", "obj_2": "Line_3", "axis": "y", "middle": 0.7 }
+      ]
+    },
+    {
+      "single-rule": "top backward_slash Line_1 AND bottom forward_slash Line_2 AND above(Line_1, Line_2)",
+      "objects": [
+        {
+          "object description": "top backward_slash Line_1",
+          "Line": {
+            "position": { "x": [0.0, 1.0], "y": [0.4, 1.0] },
+            "length": [0.1, 1.0],
+            "angle": [90, 180]
+          }
+        },
+        {
+          "object description": "bottom forward_slash Line_2",
+          "Line": {
+            "position": { "x": [0.0, 1.0], "y": [0.0, 0.6] },
+            "length": [0.1, 1.0],
+            "angle": [0, 90]
+          }
+        }
+      ],
+      "relations": [
+        { "predicate": "above", "obj_1": "Line_1", "obj_2": "Line_2", "eps": 0.12 }
+      ]
+    }
+  ]
+}
+

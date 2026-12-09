@@ -1,0 +1,41 @@
+{
+  "multi-rule": [
+    {
+      "single-rule": "vertical Line",
+      "objects": [
+        { "object description": "vertical Line",
+          "Line": {
+            "position": { "x": [0.0, 1.0], "y": [0.0, 1.0] },
+            "length": [0.1, 1.0],
+            "angle": [45, 135]
+          } }
+      ],
+      "relations": []
+    },
+    {
+      "single-rule": "long forward_slash Line",
+      "objects": [
+        { "object description": "long forward_slash Line",
+          "Line": {
+            "position": { "x": [0.0, 1.0], "y": [0.0, 1.0] },
+            "length": [0.4, 1.0],
+            "angle": [0, 90]
+          } }
+      ],
+      "relations": []
+    },
+    {
+      "single-rule": "long backward_slash Line",
+      "objects": [
+        { "object description": "long backward_slash Line",
+          "Line": {
+            "position": { "x": [0.0, 1.0], "y": [0.0, 1.0] },
+            "length": [0.4, 1.0],
+            "angle": [90, 180]
+          } }
+      ],
+      "relations": []
+    }
+  ]
+}
+

@@ -1,0 +1,61 @@
+terminology
+Detected Object	One object: the object body detected for a single object entry in a rule's objects
+	list. Its body is object_points = the real foreground pixels inside the epsilon band of the
+	fitted geometry, i.e. { p in foreground : dist(p, geometry) <= REPROJECT_EPS_PX };
+	it is neither the RANSAC inliers nor an equal-parameter resampling of the geometry.
+Detected Object Set	A combination of one or more Detected Objects: for one rule, every object
+	takes one Detected Object at the same rank, and those Detected Objects form one Set. The
+	number of Detected Objects inside a Set is determined by the rule (the number of objects in
+	that definition) and is independent of the number of Sets (TOP_K). Detected Object and
+	Detected Object Set must never be mixed up.
+
+Objects	properties
+Line	position, length, angle
+Ellipse	position, radius, ellipse_opening_size, filled
+Arc	position, radius, arc_opening_size, opening_direction
+
+relations            description
+inMiddle(obj_1, obj_2)  obj_1's bounding rectangle along the comparison axis must lie entirely inside obj_2's middle band; the axis is obj_2's main axis by default (the longer of x / y); The default middle band is [0.25, 0.75] of obj_2's span on that axis。
+above(obj_1, obj_2) obj_1 lies above obj_2 on the y axis; Obj_1 所处的矩形的 Y 轴最小值，大于 Obj_2 所处的矩形的 Y 轴的最大值，有Epsilon=12% 可以重叠的容错区间。
+onLeft(obj_1, obj_2)    obj_1 lies to the left of obj_2 on the x axis; Obj_1 所处的矩形的 x 轴最大值，小于 Obj_2 所处的矩形的 x 轴的最小值，有Epsilon=12% 可以重叠的容错区间。
+inBetween(obj_1, obj_2, obj_3)  This function must take 3 arguments as input. The position is calculated using the bounding rectangles of the three objects. obj_1 is between obj_2 and obj_3 along either x or y axis (whichever axis satisfies the condition); unlike inMiddle, obj_1 is compared with both obj_2 and obj_3. obj_1所属的矩形，在 obj_2所处的矩形 和 obj_3所处的矩形的中间位置，有 epsilon=12% 可以重叠的容错区间。
+non_closed_shape	没有闭合平面空间的图形，不符合条件则严格过滤掉。
+
+coefficient setting for above, onLeft, inBetween
+epsilon=12%
+
+properties	default	overriding
+position	anywhere:{x=[0.0,1.0], y=[0.0,1.0]}	top:{y=[0.4, 1.0]}, bottom:{y=[0.0, 0.6]}, left_side:{x=[0.0, 0.6]}, right_side:{x=[0.4, 1.0]}, horizontal_mid:{x=[0.25, 0.75]}, vertical_mid:{y=[0.25, 0.75]}, middle:{x=[0.25, 0.75] OR y=[0.25, 0.75]}
+length	default=[0.1,1.0]	short=[0.1, 0.6], long=[0.4, 1.0]
+angle	any=[0º, 180º]	vertical=[45º, 135º], horizontal=[-45º, 45º], forward_slash=[0º, 90º], backward_slash=[90º, 180º]
+radius	default=[0.08, 0.5]	small_radius=[0.05, 0.2], big_radius=[0.15, 0.5]
+ellipse_opening_size	default=[0º, 8º]
+arc_opening_size	default=[10º, 100º]	narrow_opening=[10º, 60º], wide_opening=[45º, 135º]
+opening_direction	any=[0º, 360º]	upward_opening=[45º, 135º], downward_opening=[225º, 315º], left_opening=[135º, 225º], right_opening=[-45º, 45º]
+filled	False 	filled=True
+
+angle convention
+Line.angle           以字符包围盒左下角为原点、X 轴向右为 0º，逆时针计角，取值 [0º, 180º)。
+                     直线无首尾（θ 与 θ+180º 等价），小于 0º 或大于 180º 的写法按 180º 取模
+                     自动归一（例如 -45º → 135º、225º → 45º）。跨 0º/180º 的区间用 lo > hi
+                     表示，例如 horizontal=[135º, 45º] 表示 [135º,180º) ∪ [0º,45º]。
+Ellipse.ellipse_opening_size 开口角跨度，取值 [0º, 360º]；按椭圆圆心处的【几何张角】测量
+                     （两条“圆心—缺口端点”射线的夹角），不是椭圆参数角。圆上二者相同；
+                     对细长椭圆，短轴端的同一参数缺口在几何上更宽，几何张角才符合视觉。
+Arc.arc_opening_size 开口角跨度，取值 [0º, 360º]。
+Arc.opening_direction 开口中心方向，取值 [0º, 360º)；跨 0º/360º 的区间用 lo > hi 表示，
+                     例如 right_opening=[295º, 360º] AND [0º, 85º] 等价于 [-65º, 85º]。
+
+radius convention
+Ellipse.radius       small_radius：检测到的 Ellipse 的长轴、短轴【都】在该区间内；
+                     big_radius  ：检测到的 Ellipse 至少【一个】轴在该区间内。
+Arc.radius           判的是【用来探测 Arc 的那个 Ellipse】的长短轴：
+                     small_radius：两个轴【都】在该区间内；
+                     big_radius  ：至少【一个】轴在该区间内。
+                     JSON 写法：radius=[lo,hi]（默认 small_radius）或
+                     radius=[lo,hi] + radius_mode="big_radius"；
+                     也可直接写 radius="small_radius" / "big_radius"
+                     （区间取 basic_concepts.json 的 overriding），或
+                     radius={"big_radius":[lo,hi]} /
+                     radius={"mode":"big_radius","range":[lo,hi]}。
+

@@ -1,0 +1,23 @@
+{
+  "multi-rule": [
+    {
+      "single-rule": "top forward_slash Line AND bottom Ellipse",
+      "objects": [
+        { "object description": "top forward_slash Line",
+          "Line": {
+            "position": { "x": [0.0, 1.0], "y": [0.4, 1.0] },
+            "length": [0.1, 1.0],
+            "angle": [0, 90]
+          } },
+        { "object description": "bottom Ellipse",
+          "Ellipse": {
+            "position": { "x": [0.0, 1.0], "y": [0.0, 0.6] },
+            "radius": [0.08, 0.5],
+            "ellipse_opening_size": [0, 8],
+            "filled": false
+          } }
+      ],
+      "relations": []
+    }
+  ]
+}

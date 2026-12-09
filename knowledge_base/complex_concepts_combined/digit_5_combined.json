@@ -1,0 +1,98 @@
+{
+  "multi-rule": [
+    {
+      "single-rule": "top horizontal Line_1 AND left_side vertical Line_2 AND bottom left_opening Arc AND above(Line_1, Line_2) AND above(Line_2, Arc) AND onLeft(Line_2, Line_1)",
+      "objects": [
+        { "object description": "top horizontal Line_1",
+          "Line": {
+            "position": { "x": [0.0, 1.0], "y": [0.4, 1.0] },
+            "length": [0.1, 1.0],
+            "angle": [-45, 45]
+          } },
+        { "object description": "left_side vertical Line_2",
+          "Line": {
+            "position": { "x": [0.0, 0.6], "y": [0.0, 1.0] },
+            "length": [0.1, 1.0],
+            "angle": [45, 135]
+          } },
+        { "object description": "bottom left_opening Arc",
+          "Arc": {
+            "position": { "x": [0.0, 1.0], "y": [0.0, 0.6] },
+            "radius": [0.08, 0.5],
+            "arc_opening_size": [10, 100],
+            "opening_direction": [135, 225]
+          } }
+      ],
+      "relations": [
+        { "predicate": "above", "obj_1": "Line_1", "obj_2": "Line_2", "eps": 0.12 },
+        { "predicate": "above", "obj_1": "Line_2", "obj_2": "Arc", "eps": 0.12 },
+        { "predicate": "onLeft", "obj_1": "Line_2", "obj_2": "Line_1", "eps": 0.12 }
+      ]
+    },
+    {
+      "single-rule": "top right_opening Arc_1 AND bottom left_opening Arc_2 AND above(Arc_1, Arc_2)",
+      "objects": [
+        { "object description": "top right_opening Arc_1",
+          "Arc": {
+            "position": { "x": [0.0, 1.0], "y": [0.4, 1.0] },
+            "radius": [0.08, 0.5],
+            "arc_opening_size": [10, 100],
+            "opening_direction": [-45, 45]
+          } },
+        { "object description": "bottom left_opening Arc_2",
+          "Arc": {
+            "position": { "x": [0.0, 1.0], "y": [0.0, 0.6] },
+            "radius": [0.08, 0.5],
+            "arc_opening_size": [10, 100],
+            "opening_direction": [135, 225]
+          } }
+      ],
+      "relations": [
+        { "predicate": "above", "obj_1": "Arc_1", "obj_2": "Arc_2", "eps": 0.12 }
+      ]
+    },
+    {
+      "single-rule": "top horizontal Line AND left_opening Arc AND above(Line, Arc)",
+      "objects": [
+        { "object description": "top horizontal Line",
+          "Line": {
+            "position": { "x": [0.0, 1.0], "y": [0.4, 1.0] },
+            "length": [0.1, 1.0],
+            "angle": [-45, 45]
+          } },
+        { "object description": "left_opening Arc",
+          "Arc": {
+            "position": { "x": [0.0, 1.0], "y": [0.0, 1.0] },
+            "radius": [0.08, 0.5],
+            "arc_opening_size": [10, 100],
+            "opening_direction": [135, 225]
+          } }
+      ],
+      "relations": [
+        { "predicate": "above", "obj_1": "Line", "obj_2": "Arc", "eps": 0.12 }
+      ]
+    },
+    {
+      "single-rule": "top forward_slash Line AND bottom left_opening Arc AND above(Line, Arc)",
+      "objects": [
+        { "object description": "top forward_slash Line",
+          "Line": {
+            "position": { "x": [0.0, 1.0], "y": [0.4, 1.0] },
+            "length": [0.1, 1.0],
+            "angle": [0, 90]
+          } },
+        { "object description": "bottom left_opening Arc",
+          "Arc": {
+            "position": { "x": [0.0, 1.0], "y": [0.0, 0.6] },
+            "radius": [0.08, 0.5],
+            "arc_opening_size": [10, 100],
+            "opening_direction": [135, 225]
+          } }
+      ],
+      "relations": [
+        { "predicate": "above", "obj_1": "Line", "obj_2": "Arc", "eps": 0.12 }
+      ]
+    }
+  ]
+}
+

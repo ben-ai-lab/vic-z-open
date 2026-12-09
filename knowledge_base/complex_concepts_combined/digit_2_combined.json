@@ -1,0 +1,92 @@
+{
+  "multi-rule": [
+    {
+      "single-rule": "left_opening wide_opening Arc AND bottom horizontal Line AND above(Arc, Line)",
+      "objects": [
+        { "object description": "left_opening wide_opening Arc",
+          "Arc": {
+            "position": { "x": [0.0, 1.0], "y": [0.0, 1.0] },
+            "radius": [0.08, 0.5],
+            "arc_opening_size": [45, 135],
+            "opening_direction": [135, 225]
+          } },
+        { "object description": "bottom horizontal Line",
+          "Line": {
+            "position": { "x": [0.0, 1.0], "y": [0.0, 0.6] },
+            "length": [0.1, 1.0],
+            "angle": [-45, 45]
+          } }
+      ],
+      "relations": [
+        { "predicate": "above", "obj_1": "Arc", "obj_2": "Line", "eps": 0.12 }
+      ]
+    },
+    {
+      "single-rule": "left_opening wide_opening Arc_1 AND bottom downward_opening Arc_2",
+      "objects": [
+        { "object description": "left_opening wide_opening Arc_1",
+          "Arc": {
+            "position": { "x": [0.0, 1.0], "y": [0.0, 1.0] },
+            "radius": [0.08, 0.5],
+            "arc_opening_size": [45, 135],
+            "opening_direction": [135, 225]
+          } },
+        { "object description": "bottom downward_opening Arc_2",
+          "Arc": {
+            "position": { "x": [0.0, 1.0], "y": [0.0, 0.6] },
+            "radius": [0.08, 0.5],
+            "arc_opening_size": [10, 100],
+            "opening_direction": [225, 315]
+          } }
+      ],
+      "relations": []
+    },
+    {
+      "single-rule": "left_opening wide_opening Arc AND bottom Ellipse",
+      "objects": [
+        { "object description": "left_opening wide_opening Arc",
+          "Arc": {
+            "position": { "x": [0.0, 1.0], "y": [0.0, 1.0] },
+            "radius": [0.08, 0.5],
+            "arc_opening_size": [45, 135],
+            "opening_direction": [135, 225]
+          } },
+        { "object description": "bottom Ellipse",
+          "Ellipse": {
+            "position": { "x": [0.0, 1.0], "y": [0.0, 0.6] },
+            "radius": [0.08, 0.5],
+            "ellipse_opening_size": [0, 8],
+            "filled": false
+          } }
+      ],
+      "relations": []
+    },
+    {
+      "single-rule": "top horizontal Line_1 AND long forward_slash Line_2 AND bottom horizontal Line_3 AND above(Line_1, Line_2) AND above(Line_2, Line_3)",
+      "objects": [
+        { "object description": "top horizontal Line_1",
+          "Line": {
+            "position": { "x": [0.0, 1.0], "y": [0.4, 1.0] },
+            "length": [0.1, 1.0],
+            "angle": [-45, 45]
+          } },
+        { "object description": "long forward_slash Line_2",
+          "Line": {
+            "position": { "x": [0.0, 1.0], "y": [0.0, 1.0] },
+            "length": [0.4, 1.0],
+            "angle": [0, 90]
+          } },
+        { "object description": "bottom horizontal Line_3",
+          "Line": {
+            "position": { "x": [0.0, 1.0], "y": [0.0, 0.6] },
+            "length": [0.1, 1.0],
+            "angle": [-45, 45]
+          } }
+      ],
+      "relations": [
+        { "predicate": "above", "obj_1": "Line_1", "obj_2": "Line_2", "eps": 0.12 },
+        { "predicate": "above", "obj_1": "Line_2", "obj_2": "Line_3", "eps": 0.12 }
+      ]
+    }
+  ]
+}

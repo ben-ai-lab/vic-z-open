@@ -1,0 +1,25 @@
+# Python 缓存（所有目录都生效）
+**/__pycache__/
+
+# 所有目录 log / tmp / large_files
+**/log/**
+!**/log/
+!**/log/placeholder
+!**/log/do_not_delete
+
+**/tmp/**
+!**/tmp/
+!**/tmp/placeholder
+!**/tmp/do_not_delete
+
+**/large_files/**
+!**/large_files/
+!**/large_files/placeholder
+!**/large_files/do_not_delete
+
+# 所有子目录都生效
+**/.vscode/
+**/.DS_Store
+**/.python-version
+
+nohup.out

@@ -1,0 +1,11 @@
+digits	standard definitions
+0	Ellipse 
+1	vertical Line 
+2	(left_opening wide_opening Arc) AND (bottom horizontal Line) AND above(Arc, Line)
+3	(top left_opening Arc_1) AND (bottom left_opening Arc_2) AND above(Arc_1, Arc_2)
+4	(top forward_slash Line_1) AND (vertical_mid horizontal) Line_2 AND (right_side vertical Line_3) AND inMiddle(Line_2, Line_3)
+5	(top horizontal Line_1) AND (left_side vertical Line_2) AND (bottom left_opening Arc) AND above(Line_1, Line_2) AND above(Line_2, Arc) AND onLeft(Line_2, Line_1)
+6	(top forward_slash Line) AND (bottom Ellipse)
+7	(top horizontal Line_1) AND (right_side vertical Line_2) AND above(Line_1, Line_2)
+8	(top Ellipse_1) AND (bottom Ellipse_2) AND above(Ellipse_1, Ellipse_2)
+9	(top Ellipse) AND (right_side vertical Line)

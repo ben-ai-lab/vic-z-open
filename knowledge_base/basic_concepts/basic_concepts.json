@@ -1,0 +1,95 @@
+{
+  "objects": {
+    "Line": ["position", "length", "angle"],
+    "Ellipse": ["position", "radius", "ellipse_opening_size", "filled"],
+    "Arc": ["position", "radius", "arc_opening_size", "opening_direction"]
+  },
+  "terminology": {
+    "Detected Object": "One object: the object body detected for a single object entry in a rule's objects list. Its body is object_points = the real foreground pixels inside the epsilon band of the fitted geometry, i.e. { p in foreground : dist(p, geometry) <= REPROJECT_EPS_PX }; it is neither the RANSAC inliers nor an equal-parameter resampling of the geometry.",
+    "Detected Object Set": "A combination of one or more Detected Objects: for one rule, every object takes one Detected Object at the same rank, and those Detected Objects form one Set. The number of Detected Objects inside a Set is determined by the rule (the number of objects in that definition) and is independent of the number of Sets (TOP_K). Detected Object and Detected Object Set must never be mixed up.",
+    "non_closed_shape": "没有闭合平面空间的图形。"
+  },
+  "relations": {
+    "inMiddle(obj_1, obj_2)": "obj_1's bounding rectangle along the comparison axis must lie entirely inside obj_2's middle band: only the complete interval of obj_1 on that axis is compared against the band centred on obj_2's span, never just the center; the comparison axis is obj_2's main axis by default (the longer of x / y; when both spans are equal, either axis may satisfy) and can be set per relation by the JSON key axis (x / y / horizontal / vertical / auto); the default middle band is [0.25, 0.75] of obj_2's span on that axis and is configured per relation by the JSON key middle (width fraction of obj_2's span: 0.5 = the default centred band [0.25, 0.75], 0.7 = middle 70%, 1.0 = the whole span; values > 1 are treated as percent, e.g. 70 = middle 70%); no extra epsilon tolerance is applied to the band",
+    "inBetween(obj_1, obj_2, obj_3)": "This function must take 3 arguments as input. The position is calculated using the bounding rectangles of the three objects; obj_1 is between obj_2 and obj_3 along either x or y axis (whichever axis satisfies the condition); unlike inMiddle, obj_1 is compared with both obj_2 and obj_3, and there is no middle band or center band. On the chosen axis the two reference rectangles must be separated (or touching): if obj_2 is left of obj_3, obj_1's complete interval must satisfy x_lo(obj_1) >= x_hi(obj_2) - eps and x_hi(obj_1) <= x_lo(obj_3) + eps (symmetrically when obj_3 is left); the two ends may overlap each reference by at most eps; eps defaults to 0.12, i.e. 12% of normalized image width / height",
+    "above(obj_1, obj_2)": "obj_1 lies above obj_2 on the y axis. The two complete rectangle intervals are compared (Cartesian coordinates, origin at bottom-left; only y is compared): obj_1's lowest point must be at or above obj_2's highest point, allowing at most eps overlap, i.e. y_lo(obj_1) - y_hi(obj_2) >= -eps; the centers are not compared. eps defaults to 0.12, i.e. 12% of normalized image height",
+    "onLeft(obj_1, obj_2)": "obj_1 lies to the left of obj_2 on the x axis. The two complete rectangle intervals are compared (Cartesian coordinates, origin at bottom-left; only x is compared): obj_1's rightmost point must be at or left of obj_2's leftmost point, allowing at most eps overlap, i.e. x_lo(obj_2) - x_hi(obj_1) >= -eps; the centers are not compared. eps defaults to 0.12, i.e. 12% of normalized image width"
+  },
+  "properties": {
+    "position": {
+      "default": { "anywhere": { "x": [0.0, 1.0], "y": [0.0, 1.0] } },
+      "overriding": {
+        "top":          { "y": [0.4, 1.0] },
+        "bottom":       { "y": [0.0, 0.6] },
+        "left_side":    { "x": [0.0, 0.6] },
+        "right_side":   { "x": [0.4, 1.0] },
+        "horizontal_mid": { "x": [0.25, 0.75] },
+        "vertical_mid":   { "y": [0.25, 0.75] },
+        "middle":         [ { "x": [0.25, 0.75] }, { "y": [0.25, 0.75] } ]
+      }
+    },
+
+    "length": {
+      "default": [0.1, 1.0],
+      "overriding": {
+        "short": [0.1, 0.6],
+        "long": [0.4, 1.0]
+  }
+    },
+
+    "angle": {
+      "default": { "any": [0, 180] },
+      "overriding": {
+        "vertical": [45, 135],
+        "horizontal": [-45, 45],
+        "forward_slash": [0, 90],
+        "backward_slash": [90, 180]
+}
+    },
+
+    "radius": {
+      "default": [0.08, 0.5],
+      "overriding": {
+        "small_radius": [0.05, 0.2],
+        "big_radius": [0.15, 0.5]
+      }
+    },
+
+    "ellipse_opening_size": {
+      "default": [0, 8]
+    },
+
+    "arc_opening_size": {
+      "default": [10, 100],
+      "overriding": {
+        "narrow_opening": [10, 60],
+        "wide_opening": [45, 135]
+      }
+    },
+
+    "opening_direction": {
+      "default": { "any": [0, 360] },
+      "overriding": {
+        "upward_opening": [45, 135],
+        "downward_opening": [225, 315],
+        "left_opening": [135, 225],
+        "right_opening": [-45, 45]
+      }
+    },
+
+    "filled": {
+      "default": false,
+      "overriding": {
+        "filled": true
+      }
+    }
+  },
+
+  "angle_convention": {
+    "Line.angle": "以字符包围盒左下角为原点、X 轴向右为 0º，逆时针计角，取值 [0º, 180º)。直线无首尾（θ 与 θ+180º 等价），小于 0º 或大于 180º 的写法按 180º 取模自动归一（例如 -45º → 135º、225º → 45º）。跨 0º/180º 的区间用 lo > hi 表示，例如 horizontal=[135º, 45º] 表示 [135º,180º) ∪ [0º,45º)。",
+    "Ellipse.ellipse_opening_size": "开口角跨度，取值 [0º, 360º]；按椭圆圆心处的【几何张角】测量（两条“圆心—缺口端点”射线的夹角），不是椭圆参数角。圆上二者相同；对细长椭圆，短轴端的同一参数缺口在几何上更宽，几何张角才符合视觉。",
+    "Arc.arc_opening_size": "开口角跨度，取值 [0º, 360º]。",
+    "Arc.opening_direction": "规则侧：允许的开口中心方向【区间】；图像侧：每条候选弧只有一个开口中心角（数学角 y 向上，取值 [0º, 360º)），该单值落在区间内即通过，否则拒绝。区间跨 0º/360º 时用 lo > hi 表示，例如 right_opening=[295º, 85º] 等价于 [-65º, 85º]。"
+  }
+}
+

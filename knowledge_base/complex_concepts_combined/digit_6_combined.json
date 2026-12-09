@@ -1,0 +1,102 @@
+{
+  "multi-rule": [
+    {
+      "single-rule": "top forward_slash Line AND bottom Ellipse",
+      "objects": [
+        { "object description": "top forward_slash Line",
+          "Line": {
+            "position": { "x": [0.0, 1.0], "y": [0.4, 1.0] },
+            "length": [0.1, 1.0],
+            "angle": [0, 90]
+          } },
+        { "object description": "bottom Ellipse",
+          "Ellipse": {
+            "position": { "x": [0.0, 1.0], "y": [0.0, 0.6] },
+            "radius": [0.08, 0.5],
+            "ellipse_opening_size": [0, 8],
+            "filled": false
+          } }
+      ],
+      "relations": []
+    },
+    {
+      "single-rule": "left_side vertical Line AND bottom Ellipse",
+      "objects": [
+        { "object description": "left_side vertical Line",
+          "Line": {
+            "position": { "x": [0.0, 0.6], "y": [0.0, 1.0] },
+            "length": [0.1, 1.0],
+            "angle": [45, 135]
+          } },
+        { "object description": "bottom Ellipse",
+          "Ellipse": {
+            "position": { "x": [0.0, 1.0], "y": [0.0, 0.6] },
+            "radius": [0.08, 0.5],
+            "ellipse_opening_size": [0, 8],
+            "filled": false
+          } }
+      ],
+      "relations": []
+    },
+    {
+      "single-rule": "left_side vertical Line AND bottom filled Ellipse",
+      "objects": [
+        { "object description": "left_side vertical Line",
+          "Line": {
+            "position": { "x": [0.0, 0.6], "y": [0.0, 1.0] },
+            "length": [0.1, 1.0],
+            "angle": [45, 135]
+          } },
+        { "object description": "bottom filled Ellipse",
+          "Ellipse": {
+            "position": { "x": [0.0, 1.0], "y": [0.0, 0.6] },
+            "radius": [0.08, 0.5],
+            "ellipse_opening_size": [0, 8],
+            "filled": true
+          } }
+      ],
+      "relations": []
+    },
+    {
+      "single-rule": "right_opening wide_opening Arc AND bottom Ellipse",
+      "objects": [
+        { "object description": "right_opening wide_opening Arc",
+          "Arc": {
+            "position": { "x": [0.0, 1.0], "y": [0.0, 1.0] },
+            "radius": [0.08, 0.5],
+            "arc_opening_size": [45, 135],
+            "opening_direction": [-45, 45]
+          } },
+        { "object description": "bottom Ellipse",
+          "Ellipse": {
+            "position": { "x": [0.0, 1.0], "y": [0.0, 0.6] },
+            "radius": [0.08, 0.5],
+            "ellipse_opening_size": [0, 8],
+            "filled": false
+          } }
+      ],
+      "relations": []
+    },
+    {
+      "single-rule": "right_opening wide_opening Arc AND bottom filled Ellipse",
+      "objects": [
+        { "object description": "right_opening wide_opening Arc",
+          "Arc": {
+            "position": { "x": [0.0, 1.0], "y": [0.0, 1.0] },
+            "radius": [0.08, 0.5],
+            "arc_opening_size": [45, 135],
+            "opening_direction": [-45, 45]
+          } },
+        { "object description": "bottom filled Ellipse",
+          "Ellipse": {
+            "position": { "x": [0.0, 1.0], "y": [0.0, 0.6] },
+            "radius": [0.08, 0.5],
+            "ellipse_opening_size": [0, 8],
+            "filled": true
+          } }
+      ],
+      "relations": []
+    }
+  ]
+}
+

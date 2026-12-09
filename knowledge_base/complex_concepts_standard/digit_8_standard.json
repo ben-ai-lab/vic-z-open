@@ -1,0 +1,26 @@
+{
+  "multi-rule": [
+    {
+      "single-rule": "top Ellipse_1 AND bottom Ellipse_2 AND above(Ellipse_1, Ellipse_2)",
+      "objects": [
+        { "object description": "top Ellipse_1",
+          "Ellipse": {
+            "position": { "x": [0.0, 1.0], "y": [0.4, 1.0] },
+            "radius": [0.08, 0.5],
+            "ellipse_opening_size": [0, 8],
+            "filled": false
+          } },
+        { "object description": "bottom Ellipse_2",
+          "Ellipse": {
+            "position": { "x": [0.0, 1.0], "y": [0.0, 0.6] },
+            "radius": [0.08, 0.5],
+            "ellipse_opening_size": [0, 8],
+            "filled": false
+          } }
+      ],
+      "relations": [
+        { "predicate": "above", "obj_1": "Ellipse_1", "obj_2": "Ellipse_2", "eps": 0.12 }
+      ]
+    }
+  ]
+}

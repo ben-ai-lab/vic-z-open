@@ -1,0 +1,71 @@
+{
+  "multi-rule": [
+    {
+      "single-rule": "top Ellipse_1 AND bottom Ellipse_2 AND above(Ellipse_1, Ellipse_2)",
+      "objects": [
+        { "object description": "top Ellipse_1",
+          "Ellipse": {
+            "position": { "x": [0.0, 1.0], "y": [0.4, 1.0] },
+            "radius": [0.08, 0.5],
+            "ellipse_opening_size": [0, 8],
+            "filled": false
+          } },
+        { "object description": "bottom Ellipse_2",
+          "Ellipse": {
+            "position": { "x": [0.0, 1.0], "y": [0.0, 0.6] },
+            "radius": [0.08, 0.5],
+            "ellipse_opening_size": [0, 8],
+            "filled": false
+          } }
+      ],
+      "relations": [
+        { "predicate": "above", "obj_1": "Ellipse_1", "obj_2": "Ellipse_2", "eps": 0.12 }
+      ]
+    },
+    {
+      "single-rule": "top narrow_opening Arc AND bottom Ellipse AND above(Arc, Ellipse)",
+      "objects": [
+        { "object description": "top narrow_opening Arc",
+          "Arc": {
+            "position": { "x": [0.0, 1.0], "y": [0.4, 1.0] },
+            "radius": [0.08, 0.5],
+            "arc_opening_size": [10, 60],
+            "opening_direction": [0, 360]
+          } },
+        { "object description": "bottom Ellipse",
+          "Ellipse": {
+            "position": { "x": [0.0, 1.0], "y": [0.0, 0.6] },
+            "radius": [0.08, 0.5],
+            "ellipse_opening_size": [0, 8],
+            "filled": false
+          } }
+      ],
+      "relations": [
+        { "predicate": "above", "obj_1": "Arc", "obj_2": "Ellipse", "eps": 0.12 }
+      ]
+    },
+    {
+      "single-rule": "top narrow_opening Arc AND bottom filled Ellipse AND above(Arc, Ellipse)",
+      "objects": [
+        { "object description": "top narrow_opening Arc",
+          "Arc": {
+            "position": { "x": [0.0, 1.0], "y": [0.4, 1.0] },
+            "radius": [0.08, 0.5],
+            "arc_opening_size": [10, 60],
+            "opening_direction": [0, 360]
+          } },
+        { "object description": "bottom filled Ellipse",
+          "Ellipse": {
+            "position": { "x": [0.0, 1.0], "y": [0.0, 0.6] },
+            "radius": [0.08, 0.5],
+            "ellipse_opening_size": [0, 8],
+            "filled": true
+          } }
+      ],
+      "relations": [
+        { "predicate": "above", "obj_1": "Arc", "obj_2": "Ellipse", "eps": 0.12 }
+      ]
+    }
+  ]
+}
+

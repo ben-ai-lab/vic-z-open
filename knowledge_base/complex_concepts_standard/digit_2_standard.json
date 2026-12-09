@@ -1,0 +1,25 @@
+{
+  "multi-rule": [
+    {
+      "single-rule": "left_opening wide_opening Arc AND bottom horizontal Line AND above(Arc, Line)",
+      "objects": [
+        { "object description": "left_opening wide_opening Arc",
+          "Arc": {
+            "position": { "x": [0.0, 1.0], "y": [0.0, 1.0] },
+            "radius": [0.08, 0.5],
+            "arc_opening_size": [45, 135],
+            "opening_direction": [135, 225]
+          } },
+        { "object description": "bottom horizontal Line",
+          "Line": {
+            "position": { "x": [0.0, 1.0], "y": [0.0, 0.6] },
+            "length": [0.1, 1.0],
+            "angle": [-45, 45]
+          } }
+      ],
+      "relations": [
+        { "predicate": "above", "obj_1": "Arc", "obj_2": "Line", "eps": 0.12 }
+      ]
+    }
+  ]
+}

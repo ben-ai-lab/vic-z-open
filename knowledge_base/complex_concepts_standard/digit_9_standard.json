@@ -1,0 +1,27 @@
+{
+  "multi-rule": [
+    {
+      "single-rule": "top Ellipse AND right_side vertical Line",
+      "objects": [
+        {
+          "object description": "top Ellipse",
+          "Ellipse": {
+            "position": { "x": [0.0, 1.0], "y": [0.4, 1.0] },
+            "radius": [0.08, 0.5],
+            "ellipse_opening_size": [0, 8],
+            "filled": false
+          }
+        },
+        {
+          "object description": "right_side vertical Line",
+          "Line": {
+            "position": { "x": [0.4, 1.0], "y": [0.0, 1.0] },
+            "length": [0.1, 1.0],
+            "angle": [45, 135]
+          }
+        }
+      ],
+      "relations": []
+    }
+  ]
+}

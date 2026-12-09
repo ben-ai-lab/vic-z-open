@@ -1,0 +1,32 @@
+digits	variant
+
+0	-
+
+1	long forward_slash Line
+1	long backward_slash Line
+
+2	(left_opening wide_opening Arc_1) AND (bottom downward_opening Arc_2)
+2   (left_opening wide_opening Arc) AND (bottom Ellipse)
+2   (top horizontal Line_1) AND (long forward_slash Line_2) AND (bottom horizontal Line_3) AND above(Line_1, Line_2) AND above(Line_2, Line_3)
+
+3	(top horizontal Line_1) AND (forward_slash Line_2) AND (bottom left_opening Arc) AND above(Line_1, Line_2) AND above(Line_2, Arc)
+
+4	(top upward_opening Arc) AND (right_side vertical Line) AND onLeft(Arc, Line)
+4	(left_side vertical Line_1) AND (vertical_mid horizontal Line_2) AND (right_side vertical Line_3) AND onLeft(Line_1, Line_2) AND onLeft(Line_2, Line_3) AND inMiddle(Line_2, Line_3)
+4	(left_side forward_slash Line_1) AND (vertical_mid horizontal Line_2) AND (right_side forward_slash Line_3) AND onLeft(Line_1, Line_2) AND onLeft(Line_2, Line_3) AND inMiddle(Line_2, Line_3)
+4	(top forward_slash Line_1) AND (vertical_mid backward_slash Line_2) AND (bottom forward_slash Line_3) AND onLeft(Line_1, Line_3) AND inMiddle(Line_2, Line_3)
+
+5	(top right_opening Arc_1) AND (bottom left_opening Arc_2) AND above(Arc_1, Arc_2)
+5	(top horizontal Line) AND (left_opening Arc) AND above(Line, Arc)
+5	(top forward_slash Line) AND (bottom left_opening Arc) AND above(Line, Arc)
+
+6	(left_side vertical Line) AND ((bottom Ellipse) OR (bottom filled Ellipse))
+6	(right_opening wide_opening Arc) AND ((bottom Ellipse) OR (bottom filled Ellipse))
+
+7	(top horizontal Line_1) AND (vertical_mid horizontal Line_2) AND ((right_side vertical Line_3) OR (right_side forward_slash Line_3)) AND above(Line_1, Line_3) AND inMiddle(Line_2, Line_3)
+7	(top backward_slash Line_1) AND (bottom forward_slash Line_2) AND above(Line_1, Line_2)
+
+8	(top narrow_opening Arc) AND ((bottom Ellipse) OR (bottom filled Ellipse)) AND above(Arc, Ellipse)
+
+9	(top right_opening narrow_opening Arc) AND ((right_side vertical Line) OR (right_side forward_slash Line))
+9	((top Ellipse) OR (top filled Ellipse)) AND (forward_slash Line)

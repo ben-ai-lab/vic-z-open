@@ -1,0 +1,19 @@
+{
+  "multi-rule": [
+    {
+      "single-rule": "Ellipse",
+      "objects": [
+        {
+          "object description": "Ellipse",
+          "Ellipse": {
+            "position": { "x": [0.0, 1.0], "y": [0.0, 1.0] },
+            "radius": [0.08, 0.5],
+            "ellipse_opening_size": [0, 8],
+            "filled": false
+          }
+        }
+      ],
+      "relations": []
+    }
+  ]
+}

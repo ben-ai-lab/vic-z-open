@@ -1,7 +1,7 @@
 ## VIC-Z algorithm
 * explainable and generalisable image classification
 * human-like image recognition 
-* it is strongly suggested to read our preprint on preprints.org [here]() or an [updated preprint](vic_z_preprint.pdf) on Github before moving on, the preprint needs polishing but worth reading
+* before moving on, it is strongly suggested to read our preprint on preprints.org here (not available yet) or an updated preprint on Github [here](vic_z_preprint.pdf) or the latest version from our website [here](http://benai.com.cn/wp-content/uploads/vic_z_preprint.pdf), the preprint is not final but worth reading
 
 #### installation
 * pip install -r requirements.txt

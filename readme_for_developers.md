@@ -6,5 +6,5 @@
   runtime defaults (input JSONs, worker count, paths, `VICConfig` defaults)
 
 ### others
-* The model automatically run in parallelled threads mode 
-* there is only Chinese comments in the programme, revise as you need
+* The model runs in parallelled threads mode 
+* there is only Chinese comments in the programme, translate by yourself 

@@ -1,7 +1,7 @@
 ## VIC-Z algorithm
 * explainable and generalisable image classification
 * human-like image recognition 
-* before moving on, it is strongly suggested to read our preprint on preprints.org here (not available yet) or an updated preprint on Github [here](vic_z_preprint.pdf) or the latest version from our website [here](http://benai.com.cn/wp-content/uploads/vic_z_preprint.pdf), the preprint is not final but worth reading
+* before moving on, it is strongly suggested to read our preprint on preprints.org [here](https://www.preprints.org/manuscript/202612.1662) or an updated preprint on Github [here](vic_z_preprint.pdf) or the latest version from our website [here](http://benai.com.cn/wp-content/uploads/vic_z_preprint.pdf), the preprint is not final but worth reading
 
 #### installation
 * pip install -r requirements.txt
@@ -18,6 +18,21 @@
 
 #### about LLM
 * development heavily depends on assistive LLM agent, however, this does not mean that assistive LLM is indispensable, on the contrary, human prompts direct algorithm design while AI only plays an assistive role to speed up progress, this complies with our perspective that present stage AI such as agents backed by LLMs are far from high intelligence
+
+#### to cite our work
+```@misc{huang2026vicz,
+  title={{VIC-Z: Explainable and Generalisable Zero-Shot Image Classification}},
+  author={Chenxi Huang},
+  howpublished={Preprints.org},
+  year={2026},
+  month={dec},
+  day={16},
+  version={v1},
+  note={Preprint, not peer-reviewed},
+  doi={10.20944/preprints202612.1662.v1},
+  url={https://www.preprints.org/manuscript/202612.1662}
+}
+```
 
 ## BenAI Lab
 * [Homepage on GitHub](https://ben-ai-lab.github.io)

@@ -3,6 +3,14 @@
 * human-like image recognition 
 * before moving on, it is strongly suggested to read our preprint on preprints.org [here](https://www.preprints.org/manuscript/202612.1662) or an updated preprint on Github [here](vic_z_preprint.pdf) or the latest version from our website [here](http://benai.com.cn/wp-content/uploads/vic_z_preprint.pdf), the preprint is not final but worth reading
 
+#### main features
+* model size: pico (tens of parameters)
+* neither training nor pretrained models are required
+* best visual explainability (understandable to humans)
+* best text explainability (understandable to humans)
+* theoretically, accuracy can be arbitrarily high by fine-tuning parameters
+* take a look at [initial experiment results](experiment_results/VIC_similarity_report_EN.md) 
+
 #### installation
 * pip install -r requirements.txt
 * download and copy MNIST dataset into directory /large_files/, tested format is mnist.npz

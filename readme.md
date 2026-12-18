@@ -1,7 +1,8 @@
 ## VIC-Z algorithm
 * explainable and generalisable image classification
-* human-like image recognition 
-* before moving on, it is strongly suggested to read our preprint on preprints.org [here](https://www.preprints.org/manuscript/202612.1662) or an updated preprint on Github [here](vic_z_preprint.pdf) or the latest version from our website [here](http://benai.com.cn/wp-content/uploads/vic_z_preprint.pdf), the preprint is not final but worth reading
+* human-like image recognition
+* our preprint ***VIC-Z: Explainable and Generalisable Zero-Shot Image Classification*** 
+* before moving on, it is highly suggested to read our preprint on preprints.org [here](https://www.preprints.org/manuscript/202612.1662) or an updated preprint on Github [here](vic_z_preprint.pdf) or the latest version from our website [here](http://benai.com.cn/wp-content/uploads/vic_z_preprint.pdf), the preprint is not final but worth reading
 
 #### main features
 * model size: pico (tens of parameters)
@@ -24,7 +25,7 @@
 * Windows
 * python 3.10
 
-#### about LLM
+#### LLM usage 
 * development heavily depends on assistive LLM agent, however, this does not mean that assistive LLM is indispensable, on the contrary, human prompts direct algorithm design while AI only plays an assistive role to speed up progress, this complies with our perspective that present stage AI such as agents backed by LLMs are far from high intelligence
 
 #### to cite our work

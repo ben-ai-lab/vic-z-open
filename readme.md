@@ -7,10 +7,10 @@
 #### main features
 * model size: pico (tens of parameters)
 * neither training nor pretrained models are required
-* best visual explainability (understandable to humans)
-* best text explainability (understandable to humans)
+* best visual explainability, understandable to humans
+* best text explainability, understandable to humans
 * theoretically, accuracy can be arbitrarily high by fine-tuning parameters
-* take a look at [initial experiment results](experiment_results/VIC_similarity_report_EN.md) 
+* take a look at [experiment results](experiment_results/VIC_similarity_report_EN.md) 
 
 #### installation
 * pip install -r requirements.txt
@@ -44,5 +44,5 @@
 ```
 
 ## BenAI Lab
-* [Homepage on GitHub](https://ben-ai-lab.github.io)
+* [homepage on github](https://ben-ai-lab.github.io)
 * [official website](http://benai.com.cn/en/benai-lab)
